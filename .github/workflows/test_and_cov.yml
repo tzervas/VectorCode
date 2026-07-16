@@ -17,7 +17,7 @@ jobs:
         exclude:
           - os: macos-14
             python-version: 3.13
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-latest' || fromJSON('["self-hosted", "linux", "x64", "podman"]') }}
     timeout-minutes: 60
     env:
       COREDUMPY_DUMP_DIR: ${{ github.workspace }}/coredumpy_data
